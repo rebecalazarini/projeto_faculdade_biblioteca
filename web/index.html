@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Biblioteca</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <h1>📚 Biblioteca do Bairro</h1>
+    <nav id="abas">
+      <button data-aba="livros" class="ativa">Livros</button>
+      <button data-aba="usuarios">Usuários</button>
+      <button data-aba="emprestimos">Empréstimos</button>
+      <button data-aba="relatorios">Relatórios</button>
+    </nav>
+  </header>
+
+  <div id="aviso" role="status" hidden></div>
+
+  <main>
+    <!-- LIVROS -->
+    <section id="livros" class="aba">
+      <div class="cartao">
+        <h2>Consultar livros</h2>
+        <form id="form-busca" class="linha">
+          <input name="titulo" placeholder="Título">
+          <input name="autor" placeholder="Autor">
+          <input name="ano" placeholder="Ano">
+          <button type="submit">Buscar</button>
+          <button type="button" id="limpar-busca" class="secundario">Limpar</button>
+        </form>
+        <div id="tabela-livros"></div>
+      </div>
+      <div class="cartao">
+        <h2>Cadastrar livro</h2>
+        <form id="form-livro" class="linha">
+          <input name="titulo" placeholder="Título" required>
+          <input name="autor" placeholder="Autor" required>
+          <input name="ano" type="number" placeholder="Ano de publicação" required>
+          <input name="copias" type="number" min="1" placeholder="Nº de cópias" required>
+          <button type="submit">Cadastrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- USUÁRIOS -->
+    <section id="usuarios" class="aba" hidden>
+      <div class="cartao">
+        <h2>Cadastrar usuário</h2>
+        <form id="form-usuario" class="linha">
+          <input name="identificacao" placeholder="Nº de identificação" required>
+          <input name="nome" placeholder="Nome" required>
+          <input name="contato" placeholder="Telefone ou e-mail" required>
+          <button type="submit">Cadastrar</button>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Usuários cadastrados</h2>
+        <div id="tabela-usuarios"></div>
+      </div>
+    </section>
+
+    <!-- EMPRÉSTIMOS -->
+    <section id="emprestimos" class="aba" hidden>
+      <div class="cartao">
+        <h2>Emprestar livro</h2>
+        <form id="form-emprestar" class="linha">
+          <select name="livro_id" id="sel-livro" required></select>
+          <select name="identificacao" id="sel-usuario" required></select>
+          <button type="submit">Emprestar</button>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Devolver livro</h2>
+        <form id="form-devolver" class="linha">
+          <select name="emprestimo" id="sel-devolucao" required></select>
+          <button type="submit">Devolver</button>
+        </form>
+      </div>
+      <div class="cartao">
+        <h2>Empréstimos em andamento</h2>
+        <div id="tabela-emprestimos"></div>
+      </div>
+    </section>
+
+    <!-- RELATÓRIOS -->
+    <section id="relatorios" class="aba" hidden>
+      <div class="cartao">
+        <h2>Relatórios</h2>
+        <div class="linha">
+          <select id="sel-relatorio">
+            <option value="disponiveis">Livros disponíveis</option>
+            <option value="emprestados">Livros emprestados</option>
+            <option value="usuarios">Usuários cadastrados</option>
+            <option value="acervo">Acervo completo</option>
+          </select>
+        </div>
+        <div id="resumo" class="resumo"></div>
+        <div id="tabela-relatorio"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
